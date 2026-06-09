@@ -1,0 +1,101 @@
+=======================================================
+   CARA MENJALANKAN APLIKASI SPK PUPUK KEDELAI
+=======================================================
+
+📌 LANGKAH CEPAT:
+
+1. Pastikan XAMPP Apache & MySQL sudah running
+
+2. Buka Terminal di VS Code (Ctrl + `)
+
+3. Jalankan command berikut satu per satu:
+
+   composer install
+   php artisan key:generate
+   mysql -u root -e "CREATE DATABASE spk_pupuk_kedelai"
+   php artisan migrate
+   php artisan db:seed
+   php artisan serve
+
+4. Buka browser: http://localhost:8000
+
+5. Login dengan:
+   Admin: admin@admin.com / password
+   User: user@user.com / password
+
+=======================================================
+
+📝 CARA MENGGUNAKAN:
+
+ADMIN:
+1. Login sebagai admin
+2. Kelola Fase di menu "Kelola Fase"
+3. Kelola Kriteria di menu "Kelola Kriteria"
+4. Set bobot untuk setiap kriteria
+
+USER:
+1. Login sebagai user
+2. Tambah data pupuk di menu "Data Pupuk"
+3. Input nilai kandungan di menu "Nilai Pupuk"
+4. Lihat hasil ranking di menu "Hasil Ranking"
+
+=======================================================
+
+⚠️ TROUBLESHOOTING:
+
+Jika ada error "Unknown database":
+→ mysql -u root -e "CREATE DATABASE spk_pupuk_kedelai"
+
+Jika ada error "Class not found":
+→ composer dump-autoload
+
+Jika ada error "419 Page Expired":
+→ Pastikan ada @csrf di setiap form
+
+Jika route tidak ditemukan:
+→ php artisan route:clear
+→ php artisan config:clear
+→ php artisan cache:clear
+
+=======================================================
+
+📂 STRUKTUR FILE PENTING:
+
+/app/Http/Controllers/
+   - AuthController.php (Login/Logout)
+   - FaseController.php (CRUD Fase)
+   - KriteriaController.php (CRUD Kriteria)
+   - PupukController.php (CRUD Pupuk)
+   - NilaiPupukController.php (CRUD Nilai)
+   - RankingController.php (Perhitungan SAW)
+
+/app/Models/
+   - User.php
+   - Fase.php
+   - Kriteria.php
+   - Pupuk.php
+   - NilaiPupuk.php
+
+/resources/views/
+   - layouts/app.blade.php (Layout utama)
+   - auth/login.blade.php (Login)
+   - admin/* (Views admin)
+   - user/* (Views user)
+
+/database/migrations/
+   - Migration files untuk semua tabel
+
+/database/seeders/
+   - UserSeeder.php
+   - FaseSeeder.php
+   - KriteriaSeeder.php
+
+=======================================================
+
+📖 DOKUMENTASI LENGKAP:
+
+Lihat file:
+- README.md (Dokumentasi singkat)
+- PANDUAN_LENGKAP.md (Dokumentasi detail)
+
+=======================================================
